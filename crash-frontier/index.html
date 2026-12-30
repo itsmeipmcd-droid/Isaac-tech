@@ -2,172 +2,91 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0,user-scalable=no">
 <title>ISAAC TECH: CRASH FRONTIER</title>
 
 <style>
 *{box-sizing:border-box}
-body{
- margin:0;
- overflow:hidden;
- background:#07131d;
- color:white;
- font-family:Arial,sans-serif;
-}
+body{margin:0;overflow:hidden;background:#071b28;color:white;font-family:Arial,sans-serif}
 canvas{display:block}
-#hud{
- position:absolute;
- inset:0;
- pointer-events:none;
-}
-.topbar{
- position:absolute;
- top:0;
- left:0;
- right:0;
- padding:15px;
- display:flex;
- justify-content:space-between;
- align-items:center;
- background:linear-gradient(#061522dd,transparent);
-}
-.logo{
- font-size:19px;
- font-weight:900;
- letter-spacing:2px;
-}
-.logo span{color:#50d9ff}
-.status{
- background:#061522bb;
- border:1px solid #49c9ed66;
- border-radius:8px;
- padding:9px 12px;
- font-size:12px;
-}
-#mission{
- position:absolute;
- top:85px;
- left:15px;
- background:#071b2cdd;
- border:1px solid #45c8ed;
- padding:13px;
+#ui{position:absolute;inset:0;pointer-events:none}
+.panel{
+ background:linear-gradient(135deg,#142d3aee,#071722ee);
+ border:1px solid #638b9b;
  border-radius:9px;
- max-width:260px;
- font-size:13px;
+ padding:12px;
+ box-shadow:0 5px 20px #0006;
 }
-#mission strong{
- display:block;
- color:#5bdcff;
- margin-bottom:6px;
+#top{
+ position:absolute;top:10px;left:10px;right:10px;
+ display:flex;justify-content:space-between;align-items:center;
+ gap:8px;
 }
-#interaction{
- position:absolute;
- bottom:105px;
- left:50%;
- transform:translateX(-50%);
- background:#071b2cee;
- border:1px solid #4bd9ff;
- padding:12px 20px;
- border-radius:8px;
- font-weight:bold;
- display:none;
-}
-#controls{
- position:absolute;
- bottom:20px;
- left:0;
- right:0;
- display:flex;
- justify-content:space-between;
- padding:0 20px;
+#logo{font-size:17px;font-weight:900;letter-spacing:2px}
+#logo span{color:#50d9ff}
+#resources{display:flex;gap:7px;flex-wrap:wrap;justify-content:flex-end}
+.resource{font-size:12px;padding:8px;background:#0b2536;border-radius:7px}
+#missions{position:absolute;top:76px;left:10px;width:220px;font-size:13px}
+#missions strong{color:#6bdcff;display:block;margin-bottom:7px}
+#buildings{
+ position:absolute;right:10px;top:76px;width:145px;
+ display:flex;flex-direction:column;gap:7px;
  pointer-events:auto;
 }
-.pad{display:flex;gap:8px;align-items:center}
-.control{
- width:57px;
- height:57px;
- border-radius:15px;
- border:1px solid #75dfff99;
- background:#09263bcc;
- color:white;
- font-size:22px;
- touch-action:none;
+button{
+ color:white;background:linear-gradient(135deg,#176b8b,#10415d);
+ border:1px solid #65d6f7;border-radius:8px;
+ padding:11px 8px;font-weight:bold;font-size:12px;
+ cursor:pointer;
 }
-#action{
- width:75px;
- height:75px;
- border-radius:50%;
- background:#087da5dd;
- font-size:13px;
- font-weight:bold;
+button:active{transform:scale(.96)}
+#bottom{
+ position:absolute;bottom:12px;left:10px;right:10px;
+ display:flex;justify-content:space-between;align-items:flex-end;
+ gap:10px;
+}
+#instructions{font-size:12px;max-width:220px}
+#action{width:90px;height:55px;font-size:13px}
+#message{
+ position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);
+ background:#092536f2;border:1px solid #6bdcff;
+ padding:18px;border-radius:12px;text-align:center;
+ max-width:300px;display:none;
 }
 #story{
- position:absolute;
- inset:0;
- background:#061522;
- display:flex;
- justify-content:center;
- align-items:center;
- padding:20px;
- pointer-events:auto;
- z-index:5;
+ position:absolute;inset:0;z-index:10;
+ background:linear-gradient(145deg,#071c2b,#17475b);
+ display:flex;align-items:center;justify-content:center;
+ padding:18px;
 }
-.storybox{
- width:min(600px,100%);
- background:linear-gradient(145deg,#143b52,#071522);
- border:1px solid #51d8ff;
- border-radius:18px;
- padding:20px;
- text-align:center;
- box-shadow:0 0 50px #009dff33;
+#storybox{
+ width:min(560px,100%);padding:25px;text-align:center;
+ border:1px solid #62d9ff;border-radius:17px;
+ background:linear-gradient(145deg,#173b50,#091c2a);
+ box-shadow:0 0 45px #00aaff33;
 }
-#storyImage{
- height:230px;
- border-radius:12px;
- background:linear-gradient(#5c9db9,#e9c58e 65%,#c9a16c);
- display:flex;
- align-items:center;
- justify-content:center;
- font-size:90px;
- margin-bottom:18px;
+#storyimage{
+ height:180px;border-radius:12px;
+ display:flex;align-items:center;justify-content:center;
+ font-size:85px;
+ background:linear-gradient(#65b4d0,#e6c58e);
 }
-#storyTitle{
- font-size:25px;
- color:#68ddff;
- margin:10px 0;
+#storytitle{color:#70ddff;font-size:25px}
+#storytext{line-height:1.6;color:#dcecf3}
+#next{padding:14px 28px;font-size:15px}
+#help{
+ position:absolute;inset:0;display:none;
+ background:#071b28ee;z-index:8;
+ align-items:center;justify-content:center;padding:20px;
 }
-#storyText{
- line-height:1.6;
- color:#e1edf3;
- min-height:65px;
-}
-#next{
- background:#00a9dc;
- color:white;
- border:0;
- border-radius:8px;
- padding:14px 30px;
- font-size:16px;
- font-weight:bold;
- margin-top:15px;
-}
-#toast{
- position:absolute;
- top:50%;
- left:50%;
- transform:translate(-50%,-50%);
- background:#061522ee;
- border:1px solid #54dfff;
- border-radius:12px;
- padding:20px;
- text-align:center;
- display:none;
- max-width:300px;
-}
-@media(max-width:500px){
- .logo{font-size:15px}
- #mission{top:75px}
- #storyImage{height:180px}
+#helpbox{max-width:400px;text-align:center}
+@media(max-width:600px){
+ #logo{font-size:13px}
+ .resource{font-size:10px;padding:6px}
+ #missions{width:165px;font-size:11px;top:72px}
+ #buildings{width:115px;top:72px}
+ button{font-size:10px;padding:9px 5px}
+ #instructions{font-size:10px}
 }
 </style>
 
@@ -183,578 +102,649 @@ canvas{display:block}
 <body>
 
 <div id="story">
- <div class="storybox">
-  <div id="storyImage">🛟🌊</div>
-  <h1 id="storyTitle">THE BIG ADVENTURE</h1>
-  <p id="storyText">
-   You are enjoying a holiday on a giant raft with some very rich passengers.
-  </p>
+ <div id="storybox">
+  <div id="storyimage">🛟🌊</div>
+  <h1 id="storytitle">THE BIG ADVENTURE</h1>
+  <p id="storytext">You are enjoying a holiday on a giant raft with some very rich passengers.</p>
   <button id="next">NEXT PAGE ➜</button>
  </div>
 </div>
 
-<div id="hud">
- <div class="topbar">
-  <div class="logo">ISAAC TECH <span>FRONTIER</span></div>
-  <div class="status">SURVIVAL SYSTEM: ONLINE</div>
- </div>
-
- <div id="mission">
-  <strong>YOUR MISSION</strong>
-  Find the Isaac Tech supply crate.
- </div>
-
- <div id="interaction">PRESS ACTION</div>
-
- <div id="controls">
-  <div class="pad">
-   <button class="control" id="left">◀</button>
-   <button class="control" id="forward">▲</button>
-   <button class="control" id="back">▼</button>
-   <button class="control" id="right">▶</button>
+<div id="ui">
+ <div id="top">
+  <div id="logo">ISAAC TECH <span>FRONTIER</span></div>
+  <div id="resources">
+   <div class="resource">🪵 <span id="wood">0</span></div>
+   <div class="resource">🪨 <span id="stone">0</span></div>
+   <div class="resource">⚙️ <span id="tech">0</span></div>
   </div>
-  <button class="control" id="action">ACTION</button>
+ </div>
+
+ <div id="missions" class="panel">
+  <strong>YOUR OBJECTIVE</strong>
+  <span id="mission">Find the Isaac Tech supply crate.</span>
+ </div>
+
+ <div id="buildings">
+  <button id="crateBtn">📦 OPEN CRATE</button>
+  <button id="hutBtn">🏠 BUILD HOME</button>
+  <button id="workBtn">⚙️ BUILD WORKSHOP</button>
+  <button id="farmBtn">🌱 BUILD FARM</button>
+  <button id="planeBtn">✈️ AIRCRAFT MISSION</button>
+ </div>
+
+ <div id="bottom">
+  <div id="instructions" class="panel">
+   TAP THE ISLAND TO MOVE YOUR CHARACTER.<br>
+   Build your new settlement!
+  </div>
+  <button id="action">ACTION</button>
  </div>
 </div>
 
-<div id="toast"></div>
+<div id="message"></div>
+
+<div id="help">
+ <div id="helpbox" class="panel">
+  <h2>ISAAC TECH FRONTIER</h2>
+  <p>Tap anywhere on the island to move your character.</p>
+  <p>Collect resources and build your settlement.</p>
+  <button id="closeHelp">UNDERSTOOD</button>
+ </div>
+</div>
 
 <script type="module">
 
 import * as THREE from 'three';
 
-const scene = new THREE.Scene();
-scene.background = new THREE.Color(0x8bc8e0);
-scene.fog = new THREE.Fog(0x8bc8e0,55,180);
+// =================================
+// WORLD SETUP
+// =================================
 
-const camera = new THREE.PerspectiveCamera(
- 65,window.innerWidth/window.innerHeight,0.1,400
+const scene=new THREE.Scene();
+scene.background=new THREE.Color(0x8cc8d9);
+scene.fog=new THREE.Fog(0x8cc8d9,65,150);
+
+const camera=new THREE.OrthographicCamera(
+ -32,32,32,-32,0.1,300
 );
+camera.zoom=1.35;
+camera.position.set(55,65,55);
+camera.lookAt(0,0,0);
+camera.updateProjectionMatrix();
 
-const renderer = new THREE.WebGLRenderer({antialias:true});
-renderer.setSize(window.innerWidth,window.innerHeight);
-renderer.setPixelRatio(Math.min(devicePixelRatio,2));
+const renderer=new THREE.WebGLRenderer({
+ antialias:true,
+ powerPreference:"high-performance"
+});
+renderer.setSize(innerWidth,innerHeight);
+renderer.setPixelRatio(Math.min(devicePixelRatio,1.7));
 renderer.shadowMap.enabled=true;
 renderer.shadowMap.type=THREE.PCFSoftShadowMap;
 renderer.outputColorSpace=THREE.SRGBColorSpace;
 document.body.appendChild(renderer.domElement);
 
-const hemi = new THREE.HemisphereLight(0xc9edff,0x6b593d,2);
-scene.add(hemi);
+scene.add(new THREE.HemisphereLight(0xc9edff,0x5b4935,2));
 
-const sun = new THREE.DirectionalLight(0xffe5bd,3);
-sun.position.set(-40,65,35);
-sun.castShadow=true;
-sun.shadow.mapSize.set(2048,2048);
-scene.add(sun);
+const sunlight=new THREE.DirectionalLight(0xffedce,3);
+sunlight.position.set(-35,60,25);
+sunlight.castShadow=true;
+sunlight.shadow.mapSize.set(2048,2048);
+scene.add(sunlight);
 
+// =================================
 // MATERIALS
-const sandMat=new THREE.MeshStandardMaterial({
- color:0xe5c48c,roughness:1
-});
-const grassMat=new THREE.MeshStandardMaterial({
- color:0x548b45,roughness:1
-});
-const trunkMat=new THREE.MeshStandardMaterial({
- color:0x795037
-});
-const leafMat=new THREE.MeshStandardMaterial({
- color:0x24754b,roughness:0.9
-});
-const rockMat=new THREE.MeshStandardMaterial({
- color:0x777e78,roughness:1
+// =================================
+
+const mat=(colour,roughness=1,metalness=0)=>new THREE.MeshStandardMaterial({
+ color:colour,roughness,metalness
 });
 
-// OCEAN
+const grass=mat(0x548b48);
+const darkGrass=mat(0x356c3b);
+const sand=mat(0xe6c991);
+const wood=mat(0x80553a);
+const leaves=mat(0x24754a);
+const stone=mat(0x81877e);
+const metal=mat(0x657d8b,.4,.6);
+const gold=mat(0xffc54e,.35,.4);
+
+// =================================
+// OCEAN AND ISLAND
+// =================================
+
 const ocean=new THREE.Mesh(
- new THREE.PlaneGeometry(500,500,80,80),
- new THREE.MeshStandardMaterial({
-  color:0x087eaa,
-  roughness:0.3,
-  metalness:0.15
- })
+ new THREE.PlaneGeometry(400,400),
+ mat(0x087ca7,.3,.15)
 );
 ocean.rotation.x=-Math.PI/2;
-ocean.position.y=-1;
+ocean.position.y=-1.7;
 scene.add(ocean);
 
-// ISLAND
 const island=new THREE.Mesh(
- new THREE.CylinderGeometry(33,37,5,80),
- grassMat
+ new THREE.CylinderGeometry(37,40,5,96),
+ grass
 );
-island.position.y=0;
+island.position.y=-1;
 island.receiveShadow=true;
 island.castShadow=true;
 scene.add(island);
 
 const beach=new THREE.Mesh(
- new THREE.CylinderGeometry(36,37,1,80),
- sandMat
+ new THREE.CylinderGeometry(37.1,40,1,96),
+ sand
 );
-beach.position.y=-0.7;
+beach.position.y=-.1;
 scene.add(beach);
 
-// BEACH DETAILS
-for(let i=0;i<100;i++){
- const a=Math.random()*Math.PI*2;
- const r=28+Math.random()*7;
- const rock=new THREE.Mesh(
-  new THREE.DodecahedronGeometry(0.2+Math.random()*0.6),
-  rockMat
+// Hills
+for(let i=0;i<13;i++){
+ const hill=new THREE.Mesh(
+  new THREE.SphereGeometry(1,18,14),
+  i%2?darkGrass:grass
  );
- rock.position.set(Math.cos(a)*r,-0.1,Math.sin(a)*r);
+ const a=Math.random()*Math.PI*2;
+ const r=8+Math.random()*19;
+ hill.position.set(Math.cos(a)*r,.3,Math.sin(a)*r);
+ hill.scale.set(3+Math.random()*4,1+Math.random()*2,3+Math.random()*4);
+ hill.castShadow=true;
+ hill.receiveShadow=true;
+ scene.add(hill);
+}
+
+// =================================
+// TREES
+// =================================
+
+function tree(x,z,s=1){
+ const group=new THREE.Group();
+
+ const trunk=new THREE.Mesh(
+  new THREE.CylinderGeometry(.3*s,.48*s,3.8*s,8),
+  wood
+ );
+ trunk.position.y=1.9*s;
+ trunk.castShadow=true;
+ group.add(trunk);
+
+ for(let i=0;i<5;i++){
+  const branch=new THREE.Mesh(
+   new THREE.ConeGeometry(1.5*s,3*s,7),
+   leaves
+  );
+  branch.position.y=(3+i*.55)*s;
+  branch.scale.set(1.1,1,1.1);
+  group.add(branch);
+ }
+
+ group.position.set(x,0,z);
+ scene.add(group);
+}
+
+for(let i=0;i<65;i++){
+ const a=Math.random()*Math.PI*2;
+ const r=13+Math.random()*20;
+ tree(Math.cos(a)*r,Math.sin(a)*r,.6+Math.random()*.7);
+}
+
+// =================================
+// ROCKS
+// =================================
+
+for(let i=0;i<45;i++){
+ const a=Math.random()*Math.PI*2;
+ const r=8+Math.random()*26;
+ const rock=new THREE.Mesh(
+  new THREE.DodecahedronGeometry(.4+Math.random()*.7),
+  stone
+ );
+ rock.position.set(Math.cos(a)*r,.1,Math.sin(a)*r);
  rock.rotation.set(Math.random(),Math.random(),Math.random());
  rock.castShadow=true;
  scene.add(rock);
 }
 
-// PALM TREES
-function makeTree(x,z,scale=1){
- const tree=new THREE.Group();
+// =================================
+// CHARACTER
+// =================================
 
- const trunk=new THREE.Mesh(
-  new THREE.CylinderGeometry(.25*scale,.45*scale,5*scale,8),
-  trunkMat
- );
- trunk.position.y=2.5*scale;
- trunk.rotation.z=-0.1;
- trunk.castShadow=true;
- tree.add(trunk);
-
- for(let i=0;i<8;i++){
-  const leaf=new THREE.Mesh(
-   new THREE.ConeGeometry(.55*scale,5*scale,5),
-   leafMat
-  );
-  const angle=i*Math.PI/4;
-  leaf.position.set(
-   Math.cos(angle)*1.5*scale,
-   5*scale,
-   Math.sin(angle)*1.5*scale
-  );
-  leaf.rotation.z=Math.PI/2;
-  leaf.rotation.y=-angle;
-  leaf.castShadow=true;
-  tree.add(leaf);
- }
-
- tree.position.set(x,0,z);
- scene.add(tree);
-}
-
-for(let i=0;i<32;i++){
- const a=Math.random()*Math.PI*2;
- const r=15+Math.random()*17;
- makeTree(Math.cos(a)*r,Math.sin(a)*r,.7+Math.random()*.7);
-}
-
-// PLAYER
 const player=new THREE.Group();
 
-const bodyMat=new THREE.MeshStandardMaterial({color:0x176b9a});
-const skinMat=new THREE.MeshStandardMaterial({color:0xe2b18a});
-const darkMat=new THREE.MeshStandardMaterial({color:0x23313c});
-
 const body=new THREE.Mesh(
- new THREE.CapsuleGeometry(.55,.9,5,10),
- bodyMat
+ new THREE.CapsuleGeometry(.42,.75,5,10),
+ mat(0x1679a8)
 );
-body.position.y=1.25;
+body.position.y=1.05;
 body.castShadow=true;
 player.add(body);
 
 const head=new THREE.Mesh(
- new THREE.SphereGeometry(.42,20,16),
- skinMat
+ new THREE.SphereGeometry(.32,18,14),
+ mat(0xe4b38d)
 );
-head.position.y=2.15;
-head.castShadow=true;
+head.position.y=1.9;
 player.add(head);
 
-const backpack=new THREE.Mesh(
- new THREE.BoxGeometry(.65,.8,.35),
- darkMat
+const hair=new THREE.Mesh(
+ new THREE.SphereGeometry(.33,16,10,0,Math.PI*2,0,Math.PI/2),
+ mat(0x39271f)
 );
-backpack.position.set(0,1.3,-.52);
+hair.position.y=2.02;
+player.add(hair);
+
+const backpack=new THREE.Mesh(
+ new THREE.BoxGeometry(.5,.65,.3),
+ mat(0x253b4c)
+);
+backpack.position.set(0,1,-.45);
 player.add(backpack);
 
 const legs=[];
 for(let i=0;i<2;i++){
  const leg=new THREE.Mesh(
-  new THREE.CapsuleGeometry(.19,.65,4,8),
-  darkMat
+  new THREE.CapsuleGeometry(.13,.5,4,8),
+  mat(0x263e50)
  );
- leg.position.set(i===0?-.24:.24,.45,0);
+ leg.position.set(i===0?-.18:.18,.35,0);
  player.add(leg);
  legs.push(leg);
 }
 
-player.position.set(0,0,12);
+player.position.set(-3,0,9);
 scene.add(player);
 
+// =================================
 // ISAAC TECH CRATE
+// =================================
+
 const crate=new THREE.Group();
 
-const crateMat=new THREE.MeshStandardMaterial({
- color:0x162f45,
- metalness:.45,
- roughness:.4
-});
-const goldMat=new THREE.MeshStandardMaterial({
- color:0xffc43d,
- metalness:.6,
- roughness:.3
-});
-
-const box=new THREE.Mesh(
- new THREE.BoxGeometry(3,2.1,2.5),
- crateMat
+const crateBody=new THREE.Mesh(
+ new THREE.BoxGeometry(3,2,2.5),
+ mat(0x18364d,.35,.5)
 );
-box.position.y=1.1;
-box.castShadow=true;
-crate.add(box);
+crateBody.position.y=1;
+crateBody.castShadow=true;
+crate.add(crateBody);
 
-const stripe=new THREE.Mesh(
- new THREE.BoxGeometry(3.04,.25,2.54),
- goldMat
+const crateTop=new THREE.Mesh(
+ new THREE.BoxGeometry(3.1,.3,2.6),
+ gold
 );
-stripe.position.y=1.1;
-crate.add(stripe);
+crateTop.position.y=2.05;
+crate.add(crateTop);
 
-const label=document.createElement('canvas');
-label.width=512;
-label.height=128;
-const ctx=label.getContext('2d');
-ctx.fillStyle='#10283b';
-ctx.fillRect(0,0,512,128);
-ctx.fillStyle='#ffd14b';
-ctx.font='bold 58px Arial';
-ctx.textAlign='center';
-ctx.fillText('ISAAC TECH',256,82);
+const crateLabel=document.createElement('canvas');
+crateLabel.width=512;
+crateLabel.height=128;
+const cx=crateLabel.getContext('2d');
+cx.fillStyle='#102b40';
+cx.fillRect(0,0,512,128);
+cx.fillStyle='#ffd04d';
+cx.font='bold 60px Arial';
+cx.textAlign='center';
+cx.fillText('ISAAC TECH',256,83);
 
-const labelTexture=new THREE.CanvasTexture(label);
-const labelMesh=new THREE.Mesh(
- new THREE.PlaneGeometry(2.5,.63),
+const labelTexture=new THREE.CanvasTexture(crateLabel);
+const sign=new THREE.Mesh(
+ new THREE.PlaneGeometry(2.5,.65),
  new THREE.MeshBasicMaterial({map:labelTexture})
 );
-labelMesh.position.set(0,1.1,1.27);
-crate.add(labelMesh);
+sign.position.set(0,1,1.26);
+crate.add(sign);
 
-crate.position.set(7,0,3);
+crate.position.set(6,0,3);
 scene.add(crate);
 
-// PARACHUTE
-const parachute=new THREE.Group();
-const canopy=new THREE.Mesh(
+// Parachute
+const parachute=new THREE.Mesh(
  new THREE.SphereGeometry(3,24,12,0,Math.PI*2,0,Math.PI/2),
- new THREE.MeshStandardMaterial({
-  color:0xe9f0f5,
-  side:THREE.DoubleSide
- })
+ mat(0xf0f3e9)
 );
-canopy.scale.y=.5;
-canopy.position.y=7;
-parachute.add(canopy);
-
-for(let i=0;i<5;i++){
- const cord=new THREE.Mesh(
-  new THREE.CylinderGeometry(.025,.025,5,5),
-  new THREE.MeshStandardMaterial({color:0xffffff})
- );
- cord.position.set((i-2)*.6,4.2,0);
- cord.rotation.z=(i-2)*.12;
- parachute.add(cord);
-}
-parachute.position.copy(crate.position);
-parachute.position.y=0;
+parachute.scale.y=.5;
+parachute.position.set(6,9,3);
 scene.add(parachute);
 
-// SMALL PLANE - LATER EVENT
-const plane=new THREE.Group();
-const planeMat=new THREE.MeshStandardMaterial({
- color:0xc9d5df,
- metalness:.35,
- roughness:.45
-});
+// =================================
+// BUILDING SYSTEM
+// =================================
 
-const fuselage=new THREE.Mesh(
- new THREE.CylinderGeometry(.5,.7,8,12),
- planeMat
-);
-fuselage.rotation.x=Math.PI/2;
-fuselage.castShadow=true;
-plane.add(fuselage);
+const buildings=[];
 
-const wing=new THREE.Mesh(
- new THREE.BoxGeometry(12,.2,2),
- planeMat
-);
-plane.add(wing);
+function building(x,z,type){
+ const group=new THREE.Group();
 
-const tail=new THREE.Mesh(
- new THREE.BoxGeometry(3,.15,1.5),
- planeMat
-);
-tail.position.z=-3.5;
-plane.add(tail);
+ const wallColour=type==='farm'?0x987b4c:0xb5a080;
+ const wall=mat(wallColour);
 
-plane.position.set(50,-3,-30);
-plane.rotation.y=.5;
-scene.add(plane);
-
-// SIMPLE BASE
-let home=null;
-function buildHome(){
- home=new THREE.Group();
-
- const floor=new THREE.Mesh(
-  new THREE.BoxGeometry(9,.4,8),
-  new THREE.MeshStandardMaterial({color:0x806b4d})
+ const base=new THREE.Mesh(
+  new THREE.BoxGeometry(5,2.5,4),
+  wall
  );
- floor.position.y=.2;
- home.add(floor);
+ base.position.y=1.25;
+ base.castShadow=true;
+ base.receiveShadow=true;
+ group.add(base);
 
- for(let x of [-4,4]){
-  for(let z of [-3.5,3.5]){
-   const post=new THREE.Mesh(
-    new THREE.BoxGeometry(.35,3,.35),
-    trunkMat
+ const roof=new THREE.Mesh(
+  new THREE.ConeGeometry(3.8,2.5,4),
+  mat(type==='workshop'?0x435b70:type==='farm'?0x477c43:0x805039)
+ );
+ roof.position.y=3.7;
+ roof.rotation.y=Math.PI/4;
+ roof.castShadow=true;
+ group.add(roof);
+
+ const door=new THREE.Mesh(
+  new THREE.BoxGeometry(.8,1.5,.12),
+  wood
+ );
+ door.position.set(0,.75,2.06);
+ group.add(door);
+
+ if(type==='workshop'){
+  const chimney=new THREE.Mesh(
+   new THREE.BoxGeometry(.7,2,.7),
+   metal
+  );
+  chimney.position.set(1.5,3.5,-1);
+  group.add(chimney);
+ }
+
+ if(type==='farm'){
+  for(let i=0;i<5;i++){
+   const crop=new THREE.Mesh(
+    new THREE.CylinderGeometry(.08,.12,.8,6),
+    mat(0x69ad49)
    );
-   post.position.set(x,1.7,z);
-   home.add(post);
+   crop.position.set(-1.5+i*.7,.6,2.8);
+   group.add(crop);
   }
  }
 
- const roof=new THREE.Mesh(
-  new THREE.BoxGeometry(10,.4,9),
-  new THREE.MeshStandardMaterial({color:0x267d6a})
- );
- roof.position.y=3.4;
- home.add(roof);
-
- home.position.set(-8,0,-7);
- scene.add(home);
+ group.position.set(x,0,z);
+ scene.add(group);
+ buildings.push(group);
+ return group;
 }
 
-// STORY
-const pages=[
- {
-  image:'🛟🌊',
-  title:'THE BIG ADVENTURE',
-  text:'You are enjoying a holiday on a giant raft with some very rich passengers.'
- },
- {
-  image:'🚣‍♂️💦',
-  title:'SOMETHING IS WRONG!',
-  text:'The giant raft starts wobbling. Water is pouring in. Something has gone terribly wrong!'
- },
- {
-  image:'🛟😮',
-  title:'LEFT BEHIND',
-  text:'The passengers escape and leave you on a tiny emergency float. Good luck!'
- },
- {
-  image:'🏝️🌴',
-  title:'LAND AHEAD!',
-  text:'You paddle towards a beautiful tropical island. Maybe this is where your adventure begins.'
- },
- {
-  image:'📦🪂',
-  title:'ISAAC TECH ARRIVES',
-  text:'A mysterious Isaac Tech supply crate descends from the sky and lands on the beach!'
- },
- {
-  image:'🌅📦',
-  title:'YOUR NEW WORLD',
-  text:'Explore the island, open the crate, build your home and discover what lies beyond!'
- }
-];
+// =================================
+// RESOURCES AND MISSIONS
+// =================================
 
-let page=0;
-const story=document.getElementById('story');
-
-document.getElementById('next').onclick=()=>{
- page++;
- if(page>=pages.length){
-  story.style.display='none';
-  showMission('Find the Isaac Tech crate!');
-  return;
- }
- document.getElementById('storyImage').textContent=pages[page].image;
- document.getElementById('storyTitle').textContent=pages[page].title;
- document.getElementById('storyText').textContent=pages[page].text;
-};
-
-function showMission(text){
- document.getElementById('mission').innerHTML=
- '<strong>YOUR MISSION</strong>'+text;
-}
-
-function toast(text){
- const t=document.getElementById('toast');
- t.textContent=text;
- t.style.display='block';
- setTimeout(()=>t.style.display='none',2600);
-}
-
-// CONTROLS
-const keys={};
-const buttons={
- left:'ArrowLeft',
- right:'ArrowRight',
- forward:'ArrowUp',
- back:'ArrowDown'
-};
-
-for(const [id,key] of Object.entries(buttons)){
- const b=document.getElementById(id);
- b.addEventListener('pointerdown',e=>{
-  e.preventDefault();
-  keys[key]=true;
- });
- b.addEventListener('pointerup',()=>keys[key]=false);
- b.addEventListener('pointerleave',()=>keys[key]=false);
- b.addEventListener('pointercancel',()=>keys[key]=false);
-}
-
-window.addEventListener('keydown',e=>keys[e.key]=true);
-window.addEventListener('keyup',e=>keys[e.key]=false);
-
+let woodCount=0;
+let stoneCount=0;
+let techCount=0;
 let crateOpened=false;
 let homeBuilt=false;
-let planeEvent=false;
-let nearby=false;
-let speed=0;
-let elapsed=0;
+let workshopBuilt=false;
+let farmBuilt=false;
+let planeUnlocked=false;
+let planeBuilt=false;
 
-function interact(){
- if(story.style.display!=='none')return;
-
- if(nearby && !crateOpened){
-  crateOpened=true;
-  toast('ISAAC TECH CRATE OPENED! Technology unlocked.');
-  showMission('Build your first island home. Press ACTION near the build site.');
-  return;
- }
-
- if(crateOpened && !homeBuilt && player.position.distanceTo(
-  new THREE.Vector3(-8,0,-7)
- )<12){
-  buildHome();
-  homeBuilt=true;
-  toast('YOUR FIRST HOME IS BUILT!');
-  showMission('Your home is ready. Explore the island!');
-  return;
- }
-
- if(homeBuilt && !planeEvent){
-  toast('Keep exploring. Something is coming...');
- }
+function resources(){
+ document.getElementById('wood').textContent=woodCount;
+ document.getElementById('stone').textContent=stoneCount;
+ document.getElementById('tech').textContent=techCount;
 }
 
-document.getElementById('action').onclick=interact;
+function mission(text){
+ document.getElementById('mission').textContent=text;
+}
 
+function message(text){
+ const box=document.getElementById('message');
+ box.textContent=text;
+ box.style.display='block';
+ clearTimeout(window.messageTimer);
+ window.messageTimer=setTimeout(()=>box.style.display='none',3000);
+}
+
+// =================================
+// STORY
+// =================================
+
+const pages=[
+ ['🛟🌊','THE BIG ADVENTURE','You are enjoying a holiday on a giant raft with some very rich passengers.'],
+ ['🚣‍♂️💦','THE RAFT IS SINKING','The raft begins wobbling. Water pours in. Everyone rushes to escape!'],
+ ['🛟😮','LEFT BEHIND','The passengers leave you on a little emergency float. Good luck!'],
+ ['🏝️🌴','A NEW ISLAND','You paddle safely towards a beautiful tropical island.'],
+ ['📦🪂','ISAAC TECH ARRIVES','An Isaac Tech supply crate floats down onto the beach by parachute.'],
+ ['🌅🏡','BUILD A NEW LIFE','Open the crate, build your settlement and explore the island.']
+];
+
+let storyPage=0;
+
+document.getElementById('next').onclick=()=>{
+ storyPage++;
+ if(storyPage>=pages.length){
+  document.getElementById('story').style.display='none';
+  mission('Find the Isaac Tech crate.');
+  return;
+ }
+ const p=pages[storyPage];
+ document.getElementById('storyimage').textContent=p[0];
+ document.getElementById('storytitle').textContent=p[1];
+ document.getElementById('storytext').textContent=p[2];
+};
+
+// =================================
+// BUTTONS
+// =================================
+
+document.getElementById('crateBtn').onclick=()=>{
+ if(crateOpened){
+  message('The Isaac Tech crate is already open!');
+  return;
+ }
+ if(player.position.distanceTo(crate.position)>7){
+  message('Move closer to the Isaac Tech crate first!');
+  return;
+ }
+ crateOpened=true;
+ parachute.visible=false;
+ crateTop.position.y=2.7;
+ crateTop.rotation.x=-.5;
+ woodCount=25;
+ stoneCount=15;
+ techCount=10;
+ resources();
+ mission('Build your first home.');
+ message('ISAAC TECH TECHNOLOGY UNLOCKED!');
+};
+
+document.getElementById('hutBtn').onclick=()=>{
+ if(!crateOpened){message('Open the Isaac Tech crate first!');return}
+ if(homeBuilt){message('Your home is already built.');return}
+ if(woodCount<10||stoneCount<5){
+  message('You need 10 wood and 5 stone.');
+  return;
+ }
+ woodCount-=10;
+ stoneCount-=5;
+ homeBuilt=true;
+ resources();
+ building(-7,0,'home');
+ mission('Build a workshop to unlock advanced technology.');
+ message('YOUR FIRST HOME IS COMPLETE!');
+};
+
+document.getElementById('workBtn').onclick=()=>{
+ if(!homeBuilt){message('Build your home first!');return}
+ if(workshopBuilt){message('Workshop already built.');return}
+ if(woodCount<10||stoneCount<8){
+  message('You need 10 wood and 8 stone.');
+  return;
+ }
+ woodCount-=10;
+ stoneCount-=8;
+ techCount+=5;
+ workshopBuilt=true;
+ resources();
+ building(-12,-8,'workshop');
+ mission('Build a farm and prepare for the future.');
+ message('ISAAC TECH WORKSHOP BUILT!');
+};
+
+document.getElementById('farmBtn').onclick=()=>{
+ if(!workshopBuilt){message('Build the workshop first!');return}
+ if(farmBuilt){message('Your farm is already built.');return}
+ if(woodCount<5||stoneCount<3){
+  message('You need 5 wood and 3 stone.');
+  return;
+ }
+ woodCount-=5;
+ stoneCount-=3;
+ farmBuilt=true;
+ resources();
+ building(-2,-10,'farm');
+ planeUnlocked=true;
+ mission('A plane has been spotted nearby. Investigate!');
+ message('YOUR FARM IS COMPLETE!');
+};
+
+document.getElementById('planeBtn').onclick=()=>{
+ if(!planeUnlocked){message('Build your farm first to unlock this mission.');return}
+ if(planeBuilt){message('Your aircraft is ready for its next journey!');return}
+ planeBuilt=true;
+ const plane=new THREE.Group();
+ const fuselage=new THREE.Mesh(
+  new THREE.CylinderGeometry(.45,.6,7,12),
+  mat(0xe0e5e8,.35,.5)
+ );
+ fuselage.rotation.x=Math.PI/2;
+ plane.add(fuselage);
+ const wings=new THREE.Mesh(
+  new THREE.BoxGeometry(11,.2,1.7),
+  mat(0x4c8fa9,.4,.4)
+ );
+ plane.add(wings);
+ const tail=new THREE.Mesh(
+  new THREE.BoxGeometry(2.5,.15,1.2),
+  gold
+ );
+ tail.position.z=-3;
+ plane.add(tail);
+ plane.position.set(17,1,-12);
+ scene.add(plane);
+ mission('Your new aircraft is ready. Your next destination awaits!');
+ message('AIRCRAFT REBUILT! NEW DESTINATIONS UNLOCKED!');
+};
+
+// =================================
+// MOVEMENT
+// =================================
+
+const raycaster=new THREE.Raycaster();
+const pointer=new THREE.Vector2();
+const groundPlane=new THREE.Plane(new THREE.Vector3(0,1,0),0);
+const destination=new THREE.Vector3();
+let moving=false;
+
+renderer.domElement.addEventListener('pointerdown',e=>{
+ if(document.getElementById('story').style.display!=='none')return;
+ if(e.target!==renderer.domElement)return;
+
+ pointer.x=(e.clientX/innerWidth)*2-1;
+ pointer.y=-(e.clientY/innerHeight)*2+1;
+ raycaster.setFromCamera(pointer,camera);
+ const hit=new THREE.Vector3();
+
+ if(raycaster.ray.intersectPlane(groundPlane,hit)){
+  const d=Math.hypot(hit.x,hit.z);
+  if(d<34){
+   destination.set(hit.x,0,hit.z);
+   moving=true;
+  }
+ }
+});
+
+document.getElementById('action').onclick=()=>{
+ if(player.position.distanceTo(crate.position)<7&&!crateOpened){
+  document.getElementById('crateBtn').click();
+ }else{
+  message('Tap the island to move. Use the building buttons to construct your settlement.');
+ }
+};
+
+// =================================
 // ANIMATION
+// =================================
+
 const clock=new THREE.Clock();
+let walkTime=0;
 
 function animate(){
  requestAnimationFrame(animate);
  const dt=Math.min(clock.getDelta(),.05);
- elapsed+=dt;
 
- // Player movement
- let moving=false;
- const direction=new THREE.Vector3();
-
- if(keys.ArrowUp||keys.w)direction.z-=1;
- if(keys.ArrowDown||keys.s)direction.z+=1;
- if(keys.ArrowLeft||keys.a)direction.x-=1;
- if(keys.ArrowRight||keys.d)direction.x+=1;
-
- if(direction.length()>0){
-  moving=true;
-  direction.normalize();
-  player.position.addScaledVector(direction,dt*7);
-  player.rotation.y=Math.atan2(direction.x,direction.z);
- }
-
- // Keep player on island
- const distance=Math.sqrt(
-  player.position.x**2+player.position.z**2
- );
- if(distance>33){
-  player.position.x*=33/distance;
-  player.position.z*=33/distance;
- }
-
- // Walking animation
  if(moving){
-  speed+=dt*9;
-  legs[0].rotation.x=Math.sin(speed)*.6;
-  legs[1].rotation.x=-Math.sin(speed)*.6;
+  const dx=destination.x-player.position.x;
+  const dz=destination.z-player.position.z;
+  const distance=Math.hypot(dx,dz);
+
+  if(distance<.25){
+   moving=false;
+  }else{
+   const step=Math.min(distance,dt*5);
+   player.position.x+=dx/distance*step;
+   player.position.z+=dz/distance*step;
+   player.rotation.y=Math.atan2(dx,dz);
+   walkTime+=dt*9;
+   legs[0].rotation.x=Math.sin(walkTime)*.6;
+   legs[1].rotation.x=-Math.sin(walkTime)*.6;
+  }
  }else{
   legs[0].rotation.x=0;
   legs[1].rotation.x=0;
  }
 
- // Camera follows player
- const cameraTarget=new THREE.Vector3(
-  player.position.x,
-  player.position.y+3,
-  player.position.z
+ // Camera follows the character
+ const target=new THREE.Vector3(
+  player.position.x,0,player.position.z
  );
+ const offset=new THREE.Vector3(35,48,35);
 
- const cameraPosition=new THREE.Vector3(
-  player.position.x,
-  player.position.y+9,
-  player.position.z+13
- );
-
- camera.position.lerp(cameraPosition,.08);
- camera.lookAt(cameraTarget);
-
- // Crate proximity
- nearby=player.position.distanceTo(crate.position)<6;
-
- document.getElementById('interaction').style.display=
-  nearby&&!crateOpened?'block':'none';
-
- // Parachute descends at beginning
- if(!crateOpened && elapsed<12){
-  crate.position.y=Math.max(0,12-elapsed);
-  parachute.position.copy(crate.position);
-  parachute.position.y+=7;
- }else{
-  parachute.visible=false;
+ camera.position.lerp(target.clone().add(offset),.04);
+ camera.lookAt(target);
+ 
+ // Gentle parachute drop
+ if(!crateOpened){
+  const t=clock.elapsedTime;
+  if(t<10){
+   crate.position.y=Math.max(0,10-t);
+   parachute.position.set(6,crate.position.y+7,3);
+  }else{
+   parachute.visible=false;
+  }
  }
 
- // Plane surprise after home built
- if(homeBuilt && !planeEvent && elapsed>35){
-  planeEvent=true;
-  plane.position.set(18,8,-20);
-  toast('WARNING! AIRCRAFT IN TROUBLE!');
-  showMission('A plane has crashed nearby. Investigate the crash site!');
- }
-
- if(planeEvent){
-  plane.position.y=Math.max(-1,plane.position.y-dt*1.4);
-  plane.rotation.z+=dt*.12;
- }
-
- // Ocean movement
- ocean.position.z=Math.sin(elapsed*.3)*.2;
+ // Ocean shimmer
+ ocean.position.y=-1.7+Math.sin(clock.elapsedTime*.7)*.08;
 
  renderer.render(scene,camera);
 }
 
 animate();
 
+// =================================
+// RESIZE
+// =================================
+
 window.addEventListener('resize',()=>{
- camera.aspect=window.innerWidth/window.innerHeight;
+ const aspect=innerWidth/innerHeight;
+ const size=32;
+ camera.left=-size*aspect;
+ camera.right=size*aspect;
+ camera.top=size;
+ camera.bottom=-size;
  camera.updateProjectionMatrix();
- renderer.setSize(window.innerWidth,window.innerHeight);
+ renderer.setSize(innerWidth,innerHeight);
 });
+
+document.getElementById('closeHelp').onclick=()=>{
+ document.getElementById('help').style.display='none';
+};
 
 </script>
 </body>
